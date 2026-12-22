@@ -158,6 +158,12 @@ async function runTests() {
             return createMockNode(nodePath)
         end
 
+        function DB.createChild(node, name)
+            local nodeObj = (type(node) == "string") and createMockNode(node) or node
+            if not nodeObj or not nodeObj.createChild then return nil end
+            return nodeObj.createChild(name)
+        end
+
         -- Mock ActorManager
         local actorMap = {}
         local actorPC = {}

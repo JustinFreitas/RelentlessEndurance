@@ -264,12 +264,12 @@ function getOrCreateRelentlessEndurancePower(vActor)
     if not rCurrentActor then return nil end
     local nodeCharSheet = DB.findNode(rCurrentActor.sCreatureNode)
     if not nodeCharSheet then return nil end
-    local nodePowers = nodeCharSheet.createChild("powers")
+    local nodePowers = DB.createChild(nodeCharSheet, "powers")
     if not nodePowers then
         return nil;
     end
 
-    local nodeNewPower = nodePowers.createChild()
+    local nodeNewPower = DB.createChild(nodePowers)
     if not nodeNewPower then
         return nil
     end
